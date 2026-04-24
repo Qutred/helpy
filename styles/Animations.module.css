@@ -1,0 +1,245 @@
+/* ============================================
+   Helpy — Shared Animations (CSS Module)
+   ============================================ */
+
+/* ----- Fade in up (reveal on scroll / mount) ----- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fadeInUp {
+  animation: fadeInUp 700ms var(--ease-out) both;
+}
+
+.delay100 { animation-delay: 100ms; }
+.delay200 { animation-delay: 200ms; }
+.delay300 { animation-delay: 300ms; }
+.delay400 { animation-delay: 400ms; }
+.delay500 { animation-delay: 500ms; }
+
+/* Triggered state used with IntersectionObserver */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.revealVisible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ----- Pulse (loading dot / indicator) ----- */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+}
+
+.pulse {
+  animation: pulse 1.6s var(--ease-in-out) infinite;
+}
+
+/* ----- Pulse ring (around a button/indicator) ----- */
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 var(--color-brand-ring);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(255, 0, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
+  }
+}
+
+.pulseRing {
+  animation: pulseRing 1.8s var(--ease-out) infinite;
+}
+
+/* ----- Skeleton shimmer ----- */
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.skeleton {
+  display: block;
+  width: 100%;
+  height: 14px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    rgba(229, 229, 229, 0.7) 0%,
+    rgba(245, 245, 245, 0.95) 50%,
+    rgba(229, 229, 229, 0.7) 100%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+.skeletonLine {
+  composes: skeleton;
+  margin-bottom: 10px;
+}
+
+.skeletonLineShort {
+  composes: skeleton;
+  width: 70%;
+}
+
+/* ----- Fade between states (loader text swap) ----- */
+@keyframes fadeSwap {
+  0% { opacity: 0; transform: translateY(6px); }
+  20%, 80% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+
+.fadeSwap {
+  animation: fadeSwap 2s var(--ease-in-out) both;
+}
+
+/* ----- Spinner ----- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.spinnerDark {
+  composes: spinner;
+  border: 2px solid rgba(255, 0, 0, 0.18);
+  border-top-color: var(--color-brand);
+}
+
+/* ----- Shake (form error) ----- */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+.shake {
+  animation: shake 0.45s var(--ease-out);
+}
+
+/* ============================================
+   Custom Toggle Switch (Full transcription / Summary)
+   Accessible, keyboard-friendly, animated.
+   Markup expected:
+   <button role="switch" class={styles.toggle} aria-checked>
+     <span class={styles.toggleTrack}>
+       <span class={styles.toggleLabelLeft}>Full</span>
+       <span class={styles.toggleLabelRight}>Summary</span>
+       <span class={styles.toggleThumb} />
+     </span>
+   </button>
+   ============================================ */
+.toggle {
+  position: relative;
+  display: inline-flex;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out);
+}
+
+.toggle:hover {
+  border-color: var(--color-border-strong);
+}
+
+.toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-brand-ring);
+  border-color: var(--color-brand);
+}
+
+.toggleTrack {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 260px;
+  height: 44px;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.toggleThumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  height: calc(100% - 8px);
+  background: var(--color-brand);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-brand);
+  transition: transform 350ms var(--ease-out);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.toggle[aria-checked="true"] .toggleThumb {
+  transform: translateX(100%);
+}
+
+.toggleLabelLeft,
+.toggleLabelRight {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  transition: color 350ms var(--ease-out);
+  user-select: none;
+}
+
+.toggle[aria-checked="false"] .toggleLabelLeft,
+.toggle[aria-checked="true"] .toggleLabelRight {
+  color: #ffffff;
+}
+
+/* Compact variant */
+.toggleCompact .toggleTrack {
+  width: 200px;
+  height: 38px;
+}
+
+.toggleCompact .toggleLabelLeft,
+.toggleCompact .toggleLabelRight {
+  font-size: var(--fs-xs);
+}

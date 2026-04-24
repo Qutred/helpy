@@ -1,0 +1,47 @@
+{
+  "header": {
+    "logo": "Helpy",
+    "tagline": "AI for YouTube"
+  },
+  "hero": {
+    "eyebrow": "AI · YouTube transcripts",
+    "titleLead": "Turn any YouTube video",
+    "titleAccent": "into text.",
+    "subtitle": "Paste a link, pick a language, and let AI do the rest. Full transcription or a clean summary in seconds.",
+    "inputPlaceholder": "Paste a YouTube URL here…",
+    "submit": "Transcribe",
+    "processing": "Processing…"
+  },
+  "options": {
+    "outputLanguage": "Output language",
+    "resultType": "Result type",
+    "full": "Full transcription",
+    "summary": "Short summary"
+  },
+  "loading": {
+    "fetching": "Fetching video…",
+    "analyzing": "Analyzing with AI…",
+    "composing": "Composing your answer…",
+    "almostDone": "Almost done…"
+  },
+  "result": {
+    "title": "Your result",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "download": "Download .txt",
+    "reset": "Start over",
+    "empty": "Your result will appear here."
+  },
+  "errors": {
+    "invalidUrl": "Please enter a valid YouTube URL.",
+    "emptyUrl": "URL cannot be empty.",
+    "network": "Network error. Please try again.",
+    "noSubtitles": "This video has no available subtitles.",
+    "server": "Server error. Please try later.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "footer": {
+    "madeBy": "Made with care",
+    "github": "GitHub"
+  }
+}
