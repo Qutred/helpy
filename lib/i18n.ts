@@ -8,7 +8,7 @@ import en from '@/locales/en.json';
 import uk from '@/locales/uk.json';
 import ru from '@/locales/ru.json';
 
-export const SUPPORTED_LANGUAGES = ['en', 'uk', 'ru'] as const;
+export const SUPPORTED_LANGUAGES = ['uk', 'en', 'ru'] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
 if (!i18n.isInitialized) {
