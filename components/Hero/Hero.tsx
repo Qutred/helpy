@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import animations from '@/styles/Animations.module.css';
 import Options, { type Mode, type OutputLang } from '../Options/Options';
@@ -28,6 +28,8 @@ export default function Hero() {
   const [status, setStatus] = useState<Status>('idle');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [result, setResult] = useState<string>('');
+
+  const resultRef = useRef<HTMLDivElement>(null);
 
   const handleSubmit = async () => {
     setStatus('loading');
@@ -71,6 +73,17 @@ export default function Hero() {
     inputRef.current?.clear();
     inputRef.current?.focus();
   };
+
+  useEffect(() => {
+    if (status === 'success' || status === 'error') {
+      setTimeout(() => {
+        resultRef.current?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      }, 100);
+    }
+  }, [status]);
 
   return (
     <>
@@ -234,6 +247,7 @@ export default function Hero() {
 
       {status === 'loading' && (
         <section
+          ref={resultRef}
           style={{
             maxWidth: '720px',
             margin: 'var(--space-8) auto 0',
@@ -248,6 +262,7 @@ export default function Hero() {
 
       {status === 'error' && errorMsg && (
         <section
+          ref={resultRef}
           style={{
             maxWidth: '720px',
             margin: 'var(--space-8) auto 0',
@@ -272,7 +287,9 @@ export default function Hero() {
       )}
 
       {status === 'success' && result && (
-        <Result data={result} onReset={handleReset} />
+        <div ref={resultRef}>
+          <Result data={result} onReset={handleReset} />
+        </div>
       )}
     </>
   );
