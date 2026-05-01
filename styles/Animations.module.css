@@ -18,17 +18,29 @@
   animation: fadeInUp 700ms var(--ease-out) both;
 }
 
-.delay100 { animation-delay: 100ms; }
-.delay200 { animation-delay: 200ms; }
-.delay300 { animation-delay: 300ms; }
-.delay400 { animation-delay: 400ms; }
-.delay500 { animation-delay: 500ms; }
+.delay100 {
+  animation-delay: 100ms;
+}
+.delay200 {
+  animation-delay: 200ms;
+}
+.delay300 {
+  animation-delay: 300ms;
+}
+.delay400 {
+  animation-delay: 400ms;
+}
+.delay500 {
+  animation-delay: 500ms;
+}
 
 /* Triggered state used with IntersectionObserver */
 .reveal {
   opacity: 0;
   transform: translate3d(0, 24px, 0);
-  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
   will-change: opacity, transform;
 }
 
@@ -39,7 +51,8 @@
 
 /* ----- Pulse (loading dot / indicator) ----- */
 @keyframes pulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
     transform: scale(1);
   }
@@ -107,9 +120,19 @@
 
 /* ----- Fade between states (loader text swap) ----- */
 @keyframes fadeSwap {
-  0% { opacity: 0; transform: translateY(6px); }
-  20%, 80% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(-6px); }
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  20%,
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 
 .fadeSwap {
@@ -118,7 +141,9 @@
 
 /* ----- Spinner ----- */
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .spinner {
@@ -139,11 +164,22 @@
 
 /* ----- Shake (form error) ----- */
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-6px); }
-  40% { transform: translateX(5px); }
-  60% { transform: translateX(-4px); }
-  80% { transform: translateX(3px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
 }
 
 .shake {
@@ -170,8 +206,9 @@
   border-radius: var(--radius-full);
   background: var(--color-surface);
   box-shadow: var(--shadow-xs);
-  transition: border-color var(--dur-base) var(--ease-out),
-              box-shadow var(--dur-base) var(--ease-out);
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
 }
 
 .toggle:hover {
@@ -190,7 +227,7 @@
   grid-template-columns: 1fr 1fr;
   align-items: center;
   width: 260px;
-  height: 44px;
+  /*  height: 44px; */
   padding: 4px;
   border-radius: var(--radius-full);
   overflow: hidden;
@@ -210,7 +247,7 @@
   z-index: 1;
 }
 
-.toggle[aria-checked="true"] .toggleThumb {
+.toggle[aria-checked='true'] .toggleThumb {
   transform: translateX(100%);
 }
 
@@ -226,10 +263,11 @@
   color: var(--color-text-muted);
   transition: color 350ms var(--ease-out);
   user-select: none;
+  padding: 5px 10px;
 }
 
-.toggle[aria-checked="false"] .toggleLabelLeft,
-.toggle[aria-checked="true"] .toggleLabelRight {
+.toggle[aria-checked='false'] .toggleLabelLeft,
+.toggle[aria-checked='true'] .toggleLabelRight {
   color: #ffffff;
 }
 

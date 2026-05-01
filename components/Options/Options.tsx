@@ -15,9 +15,9 @@ type Props = {
 };
 
 const LANGS: { code: OutputLang; label: string; flag: string }[] = [
-  { code: 'uk', label: 'UK', flag: '🇺🇦' },
-  { code: 'en', label: 'EN', flag: 'US' },
-  { code: 'ru', label: 'RU', flag: '🇷🇺' },
+  { code: 'uk', label: 'UK', flag: '/assets/images/flags/uk.svg' },
+  { code: 'en', label: 'EN', flag: '/assets/images/flags/us.svg' },
+  { code: 'ru', label: 'RU', flag: '/assets/images/flags/ru.svg' },
 ];
 
 export default function Options({
@@ -48,10 +48,12 @@ export default function Options({
                 className={`${styles.langOption} ${active ? styles.langActive : ''}`}
                 onClick={() => onLanguageChange(l.code)}
               >
-                <span className={styles.langFlag} aria-hidden='true'>
-                  {l.flag}
-                </span>
-                {l.label}
+                <img
+                  src={l.flag}
+                  className={styles.langFlag}
+                  aria-hidden='true'
+                />
+                <span> {l.label}</span>
               </button>
             );
           })}

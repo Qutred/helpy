@@ -54,9 +54,11 @@
   font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--color-text-muted);
-  transition: background-color var(--dur-base) var(--ease-out),
-              color var(--dur-base) var(--ease-out),
-              transform var(--dur-fast) var(--ease-out);
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+  min-width: 75px;
 }
 
 .langOption:hover {
@@ -75,4 +77,5 @@
 
 .langFlag {
   font-size: 15px;
+  max-width: 20px;
 }
