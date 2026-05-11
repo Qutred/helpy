@@ -1,5 +1,6 @@
 import { GoogleGenAI } from '@google/genai';
 import { NextResponse } from 'next/server';
+import { createClient } from '@/lib/supabase/server';
 
 const YOUTUBE_REGEX =
   /^(https?:\/\/)?(www\.|m\.)?(youtube\.com\/(watch\?v=|shorts\/|embed\/|v\/)[\w-]{6,}|youtu\.be\/[\w-]{6,})(\S*)?$/i;
@@ -84,6 +85,33 @@ type TranscriptItem = { text?: string; content?: string };
 
 export async function POST(request: Request) {
   try {
+    // ── Auth check ────────────────────────────────────────────────────
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      return NextResponse.json(
+        { success: false, error: 'Authentication required. Please login.' },
+        { status: 401 },
+      );
+    }
+
+    // Check credits
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('credits')
+      .eq('id', user.id)
+      .single();
+
+    if (!profile || profile.credits <= 0) {
+      return NextResponse.json(
+        { success: false, error: 'Insufficient credits. Please top up.' },
+        { status: 403 },
+      );
+    }
+
     const body = (await request.json()) as unknown;
 
     if (!isValidBody(body)) {
@@ -208,6 +236,17 @@ export async function POST(request: Request) {
         { success: false, error: 'AI returned empty response.' },
         { status: 502 },
       );
+    }
+
+    // ── 3. Deduct credit ──────────────────────────────────────────────
+    const { error: deductError } = await supabase
+      .from('profiles')
+      .update({ credits: profile.credits - 1 })
+      .eq('id', user.id)
+      .eq('credits', profile.credits); // Atomic update to avoid race conditions
+
+    if (deductError) {
+      console.error('Failed to deduct credits:', deductError);
     }
 
     return NextResponse.json({ success: true, data: generatedText.trim() });

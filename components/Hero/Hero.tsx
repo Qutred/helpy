@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useAuth } from '../Auth/AuthProvider';
 import animations from '@/styles/Animations.module.css';
 import Options, { type Mode, type OutputLang } from '../Options/Options';
 import UrlInput, { type UrlInputHandle } from '../UrlInput/UrlInput';
@@ -13,6 +14,7 @@ type Status = 'idle' | 'loading' | 'success' | 'error';
 
 export default function Hero() {
   const { t, i18n } = useTranslation();
+  const { user, credits, refreshCredits } = useAuth();
   const inputRef = useRef<UrlInputHandle>(null);
 
   const [url, setUrl] = useState('');
@@ -36,6 +38,19 @@ export default function Hero() {
     setErrorMsg(null);
     setResult('');
 
+    // Auth check before submitting
+    if (!user) {
+      setErrorMsg(t('auth.unauthenticatedError'));
+      setStatus('error');
+      return;
+    }
+
+    if (credits !== null && credits <= 0) {
+      setErrorMsg(t('auth.insufficientCredits'));
+      setStatus('error');
+      return;
+    }
+
     try {
       const res = await fetch('/api/process', {
         method: 'POST',
@@ -44,6 +59,8 @@ export default function Hero() {
       });
 
       if (!res.ok) {
+        if (res.status === 401) throw new Error(t('auth.unauthenticatedError'));
+        if (res.status === 403) throw new Error(t('auth.insufficientCredits'));
         if (res.status === 404) throw new Error(t('errors.noSubtitles'));
         throw new Error(t('errors.server'));
       }
@@ -58,6 +75,9 @@ export default function Hero() {
 
       setResult(json.data);
       setStatus('success');
+
+      // Refresh credits after successful request
+      await refreshCredits();
     } catch (err) {
       const message =
         err instanceof Error && err.message ? err.message : t('errors.network');

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
-import I18nProvider from '@/components/I18nProvider';
+import Providers from '@/components/Providers';
 import './globals.css';
 
 const geistSans = Geist({
@@ -43,7 +43,7 @@ export default function RootLayout({
   return (
     <html lang='uk' className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
-        <I18nProvider>{children}</I18nProvider>
+        <Providers>{children}</Providers>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

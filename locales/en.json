@@ -1,7 +1,8 @@
 {
   "header": {
     "logo": "Helpy",
-    "tagline": "AI for YouTube"
+    "tagline": "AI for YouTube",
+    "credits": "credits"
   },
   "hero": {
     "eyebrow": "AI · YouTube transcripts",
@@ -23,6 +24,18 @@
     "analyzing": "Analyzing with AI…",
     "composing": "Composing your answer…",
     "almostDone": "Almost done…"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "logout": "Log out",
+    "email": "Email",
+    "password": "Password",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "checkEmail": "Check your email to confirm registration.",
+    "unauthenticatedError": "This feature is only available for authorized users. Please login or register.",
+    "insufficientCredits": "Insufficient credits. Please top up your balance."
   },
   "result": {
     "title": "Your result",

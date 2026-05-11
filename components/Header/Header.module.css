@@ -79,11 +79,73 @@
   border-left: 1px solid var(--color-border);
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.credits {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  padding: var(--space-1) var(--space-3);
+  background: rgba(255, 0, 0, 0.06);
+  border-radius: var(--radius-lg);
+  white-space: nowrap;
+}
+
+.coinIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.authBtn {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.authBtn:hover {
+  border-color: var(--color-text);
+}
+
+.authBtnPrimary {
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--color-brand);
+  color: #ffffff;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+.authBtnPrimary:hover {
+  opacity: 0.9;
+}
+
 @media (max-width: 560px) {
   .tagline {
     display: none;
   }
   .inner {
     padding: 0 var(--space-4);
+  }
+  .authBtnPrimary {
+    display: none;
   }
 }
