@@ -34,6 +34,11 @@
     "noAccount": "Don't have an account?",
     "hasAccount": "Already have an account?",
     "checkEmail": "Check your email to confirm registration.",
+    "emptyEmail": "Email cannot be empty.",
+    "invalidEmail": "Please enter a valid email address.",
+    "emptyPassword": "Password cannot be empty.",
+    "shortPassword": "Password must be at least 6 characters long.",
+    "longPassword": "Password must not exceed 128 characters.",
     "unauthenticatedError": "This feature is only available for authorized users. Please login or register.",
     "insufficientCredits": "Insufficient credits. Please top up your balance."
   },

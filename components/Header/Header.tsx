@@ -11,6 +11,9 @@ export default function Header() {
   const { t } = useTranslation();
   const { user, credits, loading, signOut } = useAuth();
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>(
+    'login',
+  );
 
   return (
     <header className={styles.header}>
@@ -60,13 +63,19 @@ export default function Header() {
           : <>
               <button
                 className={styles.authBtn}
-                onClick={() => setIsAuthModalOpen(true)}
+                onClick={() => {
+                  setAuthModalMode('login');
+                  setIsAuthModalOpen(true);
+                }}
               >
                 {t('auth.login')}
               </button>
               <button
                 className={styles.authBtnPrimary}
-                onClick={() => setIsAuthModalOpen(true)}
+                onClick={() => {
+                  setAuthModalMode('register');
+                  setIsAuthModalOpen(true);
+                }}
               >
                 {t('auth.register')}
               </button>
@@ -79,6 +88,7 @@ export default function Header() {
       <AuthModal
         isOpen={isAuthModalOpen}
         onClose={() => setIsAuthModalOpen(false)}
+        initialMode={authModalMode}
       />
     </header>
   );
